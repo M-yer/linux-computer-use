@@ -4,9 +4,8 @@ import sys
 import time
 from pathlib import Path
 
-from gi.repository import Gst
-
 from desktop import Desktop
+from gi.repository import Gst  # version pinned by desktop.py
 
 out = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parent / "demo.mp4")
 
@@ -50,6 +49,9 @@ d.type("text editor")
 time.sleep(1.0)
 d.key("Return")
 time.sleep(2.5)
+# fresh tab, so an already-open editor window doesn't get typed into
+d.key("ctrl+n")
+time.sleep(0.8)
 
 # 3. type into it
 d.type("Hello from Claude, running on Linux.\n\n")
