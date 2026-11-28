@@ -85,6 +85,7 @@ class Desktop:
         self.bus.signal_unsubscribe(sub)
         if "id" not in node:
             raise RuntimeError("Mutter never announced the PipeWire stream")
+        self.node = node["id"]
 
         self.pipeline = Gst.parse_launch(
             f"pipewiresrc path={node['id']} always-copy=true ! videoconvert ! "
