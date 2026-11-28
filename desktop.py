@@ -112,6 +112,14 @@ class Desktop:
                       "Ping", None, None, Gio.DBusCallFlags.NO_AUTO_START, -1, None, None)
         self._call(RD, self.rd, RD + ".Session", method, GLib.Variant(fmt, args))
 
+    def shell(self, method, fmt=None, *args):
+        """Call the claude-cursor@mayer extension (windows, workspaces, clipboard)."""
+        try:
+            return self._call("org.mayer.ClaudeCursor", "/org/mayer/ClaudeCursor", "org.mayer.ClaudeCursor",
+                              method, GLib.Variant(fmt, args) if fmt else None)
+        except GLib.Error as e:
+            raise RuntimeError("claude-cursor@mayer GNOME extension is not loaded; log out and back in once") from e
+
     def screenshot(self, timeout: float = 1.0) -> Image.Image:
         """Latest frame. Mutter only sends frames on damage, so a quiet screen keeps the last one."""
         with self._lock:

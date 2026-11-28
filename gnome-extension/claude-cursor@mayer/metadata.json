@@ -1,7 +1,7 @@
 {
   "uuid": "claude-cursor@mayer",
   "name": "Claude Cursor",
-  "description": "Shows an orange pointer while Claude is controlling the desktop through the linux-desktop MCP server.",
+  "description": "Orange pointer while Claude controls the desktop, plus window, workspace and clipboard access for the linux-desktop MCP server.",
   "shell-version": ["50"],
-  "version": 1
+  "version": 2
 }
