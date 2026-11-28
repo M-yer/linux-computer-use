@@ -106,6 +106,10 @@ class Desktop:
                           GLib.Variant("(ss)", (iface, name)))[0]
 
     def _rd(self, method, fmt, *args):
+        # Fire-and-forget: turns the pointer orange via the claude-cursor@mayer shell extension;
+        # silently does nothing when the extension isn't loaded.
+        self.bus.call("org.mayer.ClaudeCursor", "/org/mayer/ClaudeCursor", "org.mayer.ClaudeCursor",
+                      "Ping", None, None, Gio.DBusCallFlags.NO_AUTO_START, -1, None, None)
         self._call(RD, self.rd, RD + ".Session", method, GLib.Variant(fmt, args))
 
     def screenshot(self, timeout: float = 1.0) -> Image.Image:
